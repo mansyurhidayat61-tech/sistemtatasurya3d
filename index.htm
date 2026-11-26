@@ -129,15 +129,15 @@
   <canvas id="starfieldCanvas"></canvas>
 
   <!-- ===================================================================== -->
-  <!-- 1. TOP HEADER BAR & MODE NAVIGATION                                   -->
+  <!-- 1. TOP HEADER BAR & MODE NAVIGATION (2-ROW CLEAN RESPONSIVE LAYOUT)   -->
   <!-- ===================================================================== -->
   <header class="cosmic-header no-print relative z-20 px-3 sm:px-5 py-2.5 shrink-0">
-    <div class="max-w-[1640px] mx-auto flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+    <div class="max-w-[1640px] mx-auto flex flex-col gap-2.5">
 
-      <!-- Left: Brand & Title -->
-      <div class="flex items-center justify-between gap-3">
+      <!-- ROW 1: Brand Title on Left + Status & Action Controls on Right -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Brand & Title -->
         <div class="flex items-center gap-3 min-w-0">
-          <!-- Solar Emblem -->
           <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-cyan-500 p-[2px] shadow-[0_0_16px_rgba(251,191,36,0.45)] shrink-0">
             <div class="w-full h-full rounded-[10px] bg-slate-950 flex items-center justify-center text-xl sm:text-2xl">
               🪐
@@ -145,74 +145,75 @@
           </div>
           <div class="min-w-0">
             <h1 class="font-hud text-sm sm:text-base lg:text-lg font-extrabold text-white truncate">
-              SISTEM TATA SURYA 3D
+              SISTEM TATA SURYA 3D &amp; VR LAB
             </h1>
             <p class="text-[11px] sm:text-xs font-semibold text-amber-300 truncate">
-              Pembelajaran Mendalam &amp; STEAM (IPAS Kelas VI SD • Fase C)
+              Pembelajaran Mendalam &amp; STEAM • IPAS Kelas VI SD (Fase C)
             </p>
           </div>
         </div>
 
-        <!-- Mobile Quick Star & Fullscreen -->
-        <div class="flex xl:hidden items-center gap-1.5 shrink-0">
-          <span class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/50 text-xs font-extrabold text-amber-300">
-            ⭐ <span class="star-counter-val">0</span>
-          </span>
-          <button onclick="toggleFullscreen()" title="Layar Penuh"
-            class="p-2 rounded-xl tab-pill text-cyan-200 text-xs font-bold">
-            ⛶
+        <!-- Status & Action Controls (Always visible, never colliding with tabs) -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button onclick="toggleVoiceNarration()" id="voiceToggleBtn"
+            class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-xs font-bold text-emerald-200 hover:bg-emerald-500/30 transition">
+            🔊 Suara Pemandu: ON
+          </button>
+          <div class="px-3 py-1.5 rounded-xl bg-amber-400/20 border border-amber-400/55 text-xs font-extrabold text-amber-300">
+            ⭐ Bintang: <span class="star-counter-val">0</span>
+          </div>
+          <button onclick="toggleFullscreen()"
+            class="px-3 py-1.5 rounded-xl tab-pill text-xs font-bold text-cyan-200 flex items-center gap-1.5">
+            <span>⛶</span>
+            <span>Layar Penuh</span>
           </button>
         </div>
       </div>
 
-      <!-- Center: 5 Mode Toggle Tabs -->
-      <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 xl:pb-0 no-scrollbar" aria-label="Navigasi Modul Tata Surya">
+      <!-- ROW 2: Dedicated Full-Width Wrapped Navigation Bar (Zero Clipping) -->
+      <nav class="w-full pt-2 border-t border-cyan-400/20 flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="Navigasi Modul Tata Surya">
         <button onclick="switchMode('delightex')" data-mode="delightex"
-          class="tab-pill active px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5">
+          class="tab-pill active px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
           <span>🌌</span>
-          <span>Eksplorasi 3D Delightex (LXG-NCB)</span>
+          <span>1. Ruang 3D &amp; VR (LXG-NCB)</span>
         </button>
 
         <button onclick="switchMode('simulasi')" data-mode="simulasi"
-          class="tab-pill px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5">
+          class="tab-pill px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
           <span>🪐</span>
-          <span>Simulasi Orbit &amp; Ensiklopedia Planet</span>
+          <span>2. Simulasi Orbit</span>
+        </button>
+
+        <button onclick="switchMode('ensiklopedia')" data-mode="ensiklopedia"
+          class="tab-pill px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+          <span>📚</span>
+          <span>3. Ensiklopedia Planet</span>
         </button>
 
         <button onclick="switchMode('steam')" data-mode="steam"
-          class="tab-pill px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5">
+          class="tab-pill px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
           <span>🔬</span>
-          <span>Misi STEAM &amp; LKPD</span>
+          <span>4. Misi STEAM</span>
         </button>
 
         <button onclick="switchMode('kuis')" data-mode="kuis"
-          class="tab-pill px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5">
+          class="tab-pill px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
           <span>🎯</span>
-          <span>Kuis Evaluasi</span>
+          <span>5. Kuis Evaluasi</span>
+        </button>
+
+        <button onclick="switchMode('lkpd')" data-mode="lkpd"
+          class="tab-pill px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+          <span>📝</span>
+          <span>6. LKPD &amp; Refleksi</span>
         </button>
 
         <button onclick="switchMode('tentang')" data-mode="tentang"
-          class="tab-pill px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5">
+          class="tab-pill px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
           <span>ℹ️</span>
-          <span>Tentang Media</span>
+          <span>7. Panduan Guru</span>
         </button>
       </nav>
-
-      <!-- Right: Star Counter, Voice Toggle & Fullscreen (Desktop) -->
-      <div class="hidden xl:flex items-center gap-2 shrink-0">
-        <button onclick="toggleVoiceNarration()" id="voiceToggleBtn"
-          class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-xs font-bold text-emerald-200 hover:bg-emerald-500/30 transition">
-          🔊 Suara Pemandu: ON
-        </button>
-        <div class="px-3 py-1.5 rounded-xl bg-amber-400/20 border border-amber-400/55 text-xs font-extrabold text-amber-300">
-          ⭐ Bintang: <span class="star-counter-val">0</span>
-        </div>
-        <button onclick="toggleFullscreen()"
-          class="px-3 py-1.5 rounded-xl tab-pill text-xs font-bold text-cyan-200 flex items-center gap-1.5">
-          <span>⛶</span>
-          <span>Layar Penuh</span>
-        </button>
-      </div>
     </div>
   </header>
 
@@ -327,18 +328,18 @@
           </div>
           <button onclick="switchMode('simulasi')"
             class="w-full mt-1 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs transition">
-            Lanjut ke Simulasi Orbit &amp; Planet →
+            Lanjut ke Simulasi Orbit →
           </button>
         </div>
       </aside>
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 2: SIMULASI ORBIT & ENSIKLOPEDIA PLANET                         -->
+    <!-- TAB 2: SIMULASI ORBIT INTERAKTIF                                    -->
     <!-- =================================================================== -->
     <section id="panel-simulasi" class="mode-panel hidden flex-1 min-h-0 overflow-y-auto space-y-4 pr-0.5">
 
-      <!-- Top Interactive Orbit Simulator + Planet Detail Card -->
+      <!-- Top Interactive Orbit Simulator + Planet Quick Detail Card -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
 
         <!-- Left 7 Cols: Interactive 2.5D HTML5 Canvas Solar System -->
@@ -361,7 +362,7 @@
           </div>
 
           <!-- Canvas Container -->
-          <div class="relative w-full h-[310px] sm:h-[360px] rounded-xl bg-slate-950 border border-cyan-400/35 overflow-hidden">
+          <div class="relative w-full h-[310px] sm:h-[370px] rounded-xl bg-slate-950 border border-cyan-400/35 overflow-hidden">
             <canvas id="solarOrbitCanvas" class="w-full h-full block cursor-pointer"></canvas>
             <div class="absolute bottom-2.5 left-3 px-2.5 py-1 rounded-lg bg-slate-950/80 border border-cyan-400/30 text-[11px] text-cyan-200 pointer-events-none">
               💡 Klik planet pada lintasan atau pilih kartu planet untuk mendengarkan narasi suara
@@ -389,7 +390,7 @@
           </div>
         </div>
 
-        <!-- Right 5 Cols: Selected Planet Encyclopedia & Voice Narration -->
+        <!-- Right 5 Cols: Selected Planet Detail & Voice Narration -->
         <div class="lg:col-span-5 cosmic-card rounded-2xl p-4 flex flex-col justify-between space-y-3">
           <div class="space-y-3">
             <div class="flex items-start justify-between gap-2 border-b border-cyan-400/25 pb-3">
@@ -445,10 +446,26 @@
           <!-- Planet Selector Grid (Sun + 8 Planets) -->
           <div>
             <p class="text-[11px] font-bold text-cyan-200 mb-2">Pilih Anggota Tata Surya:</p>
-            <div id="planetSelectorCards" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-3 gap-1.5"></div>
+            <div id="planetSelectorCards" class="grid grid-cols-3 gap-1.5"></div>
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: ENSIKLOPEDIA PLANET & TABEL PERBANDINGAN                     -->
+    <!-- =================================================================== -->
+    <section id="panel-ensiklopedia" class="mode-panel hidden flex-1 min-h-0 overflow-y-auto space-y-4 pr-0.5">
+      <div class="cosmic-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-300">Katalog Antariksa &amp; Narasi Audio</span>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">📚 Ensiklopedia Matahari &amp; 8 Planet Tata Surya</h2>
+        </div>
+        <p class="text-xs text-slate-300">Klik tombol <strong class="text-amber-300">🔊 Dengarkan</strong> pada tiap kartu untuk menyimak penjelasan suara.</p>
+      </div>
+
+      <!-- Cards Grid for All 9 Bodies -->
+      <div id="encyclopediaCardsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
 
       <!-- Comparison Table of All 8 Planets -->
       <div class="cosmic-card rounded-2xl p-4 space-y-2.5">
@@ -476,7 +493,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 3: MISI STEAM & LKPD BERDIFERENSIASI                            -->
+    <!-- TAB 4: MISI STEAM (KALKULATOR SKALA & GRAVITASI)                    -->
     <!-- =================================================================== -->
     <section id="panel-steam" class="mode-panel hidden flex-1 min-h-0 overflow-y-auto space-y-4 pr-0.5">
 
@@ -548,13 +565,45 @@
           <div id="gravityWeightOutput" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
         </div>
       </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: KUIS EVALUASI (8 SOAL INTERAKTIF)                            -->
+    <!-- =================================================================== -->
+    <section id="panel-kuis" class="mode-panel hidden flex-1 min-h-0 overflow-y-auto space-y-4 pr-0.5">
+
+      <!-- Quiz Header -->
+      <div class="cosmic-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase text-cyan-300">Asesmen Formatif &amp; Sumatif • IPAS Kelas VI SD</span>
+          <h2 class="text-lg font-extrabold text-white">🎯 Kuis Evaluasi Sistem Tata Surya (8 Soal)</h2>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <div class="px-3.5 py-2 rounded-xl bg-amber-400/20 border border-amber-400/55 text-xs font-extrabold text-amber-300">
+            Nilai: <span id="quizScoreText">0</span> / 100
+          </div>
+          <button onclick="resetSolarQuiz()"
+            class="px-3 py-2 rounded-xl tab-pill text-xs font-bold text-cyan-200">
+            🔄 Ulangi Kuis
+          </button>
+        </div>
+      </div>
+
+      <!-- 8 Multiple Choice Questions Grid -->
+      <div id="solarQuizList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 6: LKPD BERDIFERENSIASI & JURNAL REFLEKSI PEMBELAJARAN MENDALAM -->
+    <!-- =================================================================== -->
+    <section id="panel-lkpd" class="mode-panel hidden flex-1 min-h-0 overflow-y-auto space-y-4 pr-0.5">
 
       <!-- Differentiated LKPD Digital -->
       <div class="cosmic-card rounded-2xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-400/25 pb-2.5">
           <div>
             <span class="text-[11px] font-bold uppercase text-emerald-300">Lembar Kerja Peserta Didik • Pembelajaran Berdiferensiasi</span>
-            <h3 class="text-base font-extrabold text-white">📝 LKPD Digital Eksplorasi &amp; Proyek STEAM</h3>
+            <h2 class="text-base sm:text-lg font-extrabold text-white">📝 LKPD Digital Eksplorasi &amp; Proyek STEAM</h2>
           </div>
           <button onclick="window.print()"
             class="no-print px-3.5 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs">
@@ -599,32 +648,6 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- TAB 4: KUIS EVALUASI & REFLEKSI PEMBELAJARAN MENDALAM               -->
-    <!-- =================================================================== -->
-    <section id="panel-kuis" class="mode-panel hidden flex-1 min-h-0 overflow-y-auto space-y-4 pr-0.5">
-
-      <!-- Quiz Header -->
-      <div class="cosmic-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <span class="text-[11px] font-bold uppercase text-cyan-300">Asesmen Formatif &amp; Sumatif • IPAS Kelas VI SD</span>
-          <h2 class="text-lg font-extrabold text-white">🎯 Kuis Evaluasi Sistem Tata Surya (8 Soal)</h2>
-        </div>
-        <div class="flex items-center gap-2.5">
-          <div class="px-3.5 py-2 rounded-xl bg-amber-400/20 border border-amber-400/55 text-xs font-extrabold text-amber-300">
-            Nilai: <span id="quizScoreText">0</span> / 100
-          </div>
-          <button onclick="resetSolarQuiz()"
-            class="px-3 py-2 rounded-xl tab-pill text-xs font-bold text-cyan-200">
-            🔄 Ulangi Kuis
-          </button>
-        </div>
-      </div>
-
-      <!-- 8 Multiple Choice Questions Grid -->
-      <div id="solarQuizList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
 
       <!-- Deep Learning Reflection Section -->
       <div class="cosmic-card rounded-2xl p-4 space-y-3 border border-purple-400/40">
@@ -635,19 +658,19 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div>
             <label class="block text-xs font-bold text-cyan-300 mb-1">1. Berkesadaran (Mindful)</label>
-            <textarea id="refMindfulSolar" rows="2" oninput="saveWorkspaceData()"
+            <textarea id="refMindfulSolar" rows="3" oninput="saveWorkspaceData()"
               placeholder="Hal baru apa yang paling membuatku kagum tentang keteraturan Tata Surya?"
               class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-cyan-400/35 text-xs text-white"></textarea>
           </div>
           <div>
             <label class="block text-xs font-bold text-emerald-300 mb-1">2. Bermakna (Meaningful)</label>
-            <textarea id="refMeaningfulSolar" rows="2" oninput="saveWorkspaceData()"
+            <textarea id="refMeaningfulSolar" rows="3" oninput="saveWorkspaceData()"
               placeholder="Mengapa kita harus bersyukur dan menjaga kelestarian Bumi tempat tinggal kita?"
               class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-emerald-400/35 text-xs text-white"></textarea>
           </div>
           <div>
             <label class="block text-xs font-bold text-amber-300 mb-1">3. Menggembirakan (Joyful)</label>
-            <textarea id="refJoyfulSolar" rows="2" oninput="saveWorkspaceData()"
+            <textarea id="refJoyfulSolar" rows="3" oninput="saveWorkspaceData()"
               placeholder="Aktivitas mana yang paling seru (Eksplorasi 3D/VR, Simulasi Orbit, atau Kuis)?"
               class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-amber-400/35 text-xs text-white"></textarea>
           </div>
@@ -656,7 +679,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 5: TENTANG MEDIA & PANDUAN GURU                                -->
+    <!-- TAB 7: PANDUAN GURU & TENTANG MEDIA                                 -->
     <!-- =================================================================== -->
     <section id="panel-tentang" class="mode-panel hidden flex-1 min-h-0 overflow-y-auto space-y-4 pr-0.5">
       <div class="max-w-4xl mx-auto cosmic-card rounded-2xl p-5 sm:p-6 space-y-4">
@@ -1118,12 +1141,14 @@
 
     function renderPlanetCardsAndTable() {
       const selectorWrap = document.getElementById('planetSelectorCards');
+      const encyclopediaGrid = document.getElementById('encyclopediaCardsGrid');
       const tableBody = document.getElementById('planetComparisonBody');
       selectorWrap.innerHTML = '';
+      if (encyclopediaGrid) encyclopediaGrid.innerHTML = '';
       tableBody.innerHTML = '';
 
       solarBodies.forEach((body, idx) => {
-        // Selector pill button
+        // Selector pill button (in Simulasi Orbit tab)
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.dataset.planetId = body.id;
@@ -1136,11 +1161,48 @@
         btn.onclick = () => selectPlanet(body.id, true);
         selectorWrap.appendChild(btn);
 
+        // Encyclopedia card (in 3. Ensiklopedia Planet tab)
+        if (encyclopediaGrid) {
+          const card = document.createElement('div');
+          card.className = 'cosmic-card rounded-2xl p-4 flex flex-col justify-between space-y-3';
+          card.innerHTML = `
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-11 h-11 rounded-xl flex items-center justify-center text-2xl border border-white/20 shrink-0"
+                    style="background: radial-gradient(circle at 30% 30%, ${body.color}, #0f172a);">
+                    ${body.emoji}
+                  </div>
+                  <div>
+                    <span class="text-[10px] font-bold uppercase text-cyan-300 block">${body.category}</span>
+                    <h3 class="text-base font-extrabold text-white">${body.name}</h3>
+                  </div>
+                </div>
+                <button type="button" onclick="selectPlanet('${body.id}', true)"
+                  class="px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px] shrink-0">
+                  🔊 Dengarkan
+                </button>
+              </div>
+              <p class="text-xs text-slate-200 leading-relaxed">${body.desc}</p>
+            </div>
+            <div class="pt-2 border-t border-cyan-400/20 grid grid-cols-2 gap-1.5 text-[11px]">
+              <div class="bg-slate-950/70 px-2 py-1.5 rounded-lg"><span class="text-slate-400">Diameter:</span> <strong class="text-white">${body.diameter}</strong></div>
+              <div class="bg-slate-950/70 px-2 py-1.5 rounded-lg"><span class="text-slate-400">Jarak:</span> <strong class="text-cyan-300">${body.distance}</strong></div>
+              <div class="bg-slate-950/70 px-2 py-1.5 rounded-lg"><span class="text-slate-400">Rotasi:</span> <strong class="text-amber-300">${body.rotation}</strong></div>
+              <div class="bg-slate-950/70 px-2 py-1.5 rounded-lg"><span class="text-slate-400">Revolusi:</span> <strong class="text-emerald-300">${body.revolution}</strong></div>
+            </div>
+          `;
+          encyclopediaGrid.appendChild(card);
+        }
+
         // Table row for the 8 planets
         if (idx > 0) {
           const tr = document.createElement('tr');
           tr.className = 'hover:bg-cyan-500/10 cursor-pointer transition';
-          tr.onclick = () => selectPlanet(body.id, true);
+          tr.onclick = () => {
+            selectPlanet(body.id, true);
+            switchMode('simulasi');
+          };
           const groupLabel = idx <= 4 ? 'Planet Dalam (Berbatu)' : 'Planet Luar (Raksasa)';
           tr.innerHTML = `
             <td class="py-2.5 px-3 font-bold text-white whitespace-nowrap">${body.emoji} ${body.name}</td>
